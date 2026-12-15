@@ -158,7 +158,7 @@ const HERO_PORTRAIT_FILE = 'my-nobg.jpg';
 
 // Permanent direct hosted image URLs so all portfolio assets load automatically
 const DEFAULT_ASSET_URLS: Record<string, string> = {
-  [HERO_PORTRAIT_FILE]: 'https://i.ibb.co/C3jgRdb5/hero.png',
+  [HERO_PORTRAIT_FILE]: 'https://ibb.co/Gv1SzzSB][img]https://i.ibb.co/fYKwjjwB/1797340323402.png[/img][/url]',
   '3bhk poster design.jpg': 'https://i.ibb.co/3969tJ8w/3bhk-poster-design.png',
   'new portfolio 2027.jpg': 'https://i.ibb.co/GQcGqKj1/new-portfolio-2027.jpg',
   'mens day post.jpg': 'https://i.ibb.co/5hcRD16h/mens-day-post.jpg',
