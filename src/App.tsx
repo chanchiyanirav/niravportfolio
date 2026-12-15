@@ -1,3 +1,4 @@
+```react
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 
 // ============================================================================
@@ -158,7 +159,7 @@ const HERO_PORTRAIT_FILE = 'my-nobg.jpg';
 
 // Permanent direct hosted image URLs so all portfolio assets load automatically
 const DEFAULT_ASSET_URLS: Record<string, string> = {
-  [HERO_PORTRAIT_FILE]: '[https://ibb.co/5x67msC4][img]https://i.ibb.co/zHrkpPCx/1797340323402.png[/img][/url][url=https://ibb.co/fdyqYWLw][img]https://i.ibb.co/nMY6sytJ/IMG-20261216-001139.png[/img][/url],
+  [HERO_PORTRAIT_FILE]: 'https://i.ibb.co/nMY6sytJ/IMG-20261216-001139.png',
   '3bhk poster design.jpg': 'https://i.ibb.co/3969tJ8w/3bhk-poster-design.png',
   'new portfolio 2027.jpg': 'https://i.ibb.co/GQcGqKj1/new-portfolio-2027.jpg',
   'mens day post.jpg': 'https://i.ibb.co/5hcRD16h/mens-day-post.jpg',
@@ -850,7 +851,7 @@ const HeroSection: React.FC<HeroSectionProps> = ({
                 src={portraitSrc}
                 alt="Nirav Chanchiya"
                 referrerPolicy="no-referrer"
-                className="w-full h-auto max-h-[78vh] block object-contain mix-blend-lighten select-none"
+                className="w-full h-auto max-h-[78vh] block object-contain select-none"
                 style={{
                   maskImage:
                     'linear-gradient(to bottom, rgba(0,0,0,1) 82%, rgba(0,0,0,0) 100%)',
@@ -1979,3 +1980,4 @@ export default function App() {
     </>
   );
 }
+```
