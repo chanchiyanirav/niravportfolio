@@ -1,4 +1,3 @@
-```react
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 
 // ============================================================================
@@ -406,6 +405,18 @@ const PROJECTS: ProjectItem[] = [
   },
 ];
 
+const GLOBAL_STYLES = [
+  "@import url('https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700;800;900&display=swap');",
+  '*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }',
+  'html { scroll-behavior: smooth; background-color: #0C0C0C; }',
+  "html, body, #root { background-color: #0C0C0C; font-family: 'Kanit', sans-serif; color: #D7E2EA; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }",
+  '.hero-heading { background: linear-gradient(180deg, #646973 0%, #BBCCD7 100%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }',
+  '@keyframes modalFadeIn { from { opacity: 0; } to { opacity: 1; } }',
+  '@keyframes modalPopIn { from { opacity: 0; transform: scale(0.95) translateY(16px); } to { opacity: 1; transform: scale(1) translateY(0); } }',
+  '.modal-fade-in { animation: modalFadeIn 0.2s ease-out forwards; }',
+  '.modal-pop-in { animation: modalPopIn 0.24s cubic-bezier(0.25, 0.1, 0.25, 1) forwards; }',
+].join('\n');
+
 // ============================================================================
 // REUSABLE COMPONENTS
 // ============================================================================
@@ -464,6 +475,18 @@ const FadeIn: React.FC<FadeInProps> = ({
     return () => observer.disconnect();
   }, [immediate]);
 
+  const hiddenTransform = 'translate3d(' + x + 'px, ' + y + 'px, 0)';
+  const transitionValue =
+    'opacity ' +
+    duration +
+    's cubic-bezier(0.25, 0.1, 0.25, 1) ' +
+    delay +
+    's, transform ' +
+    duration +
+    's cubic-bezier(0.25, 0.1, 0.25, 1) ' +
+    delay +
+    's';
+
   return React.createElement(
     as,
     {
@@ -471,10 +494,8 @@ const FadeIn: React.FC<FadeInProps> = ({
       className,
       style: {
         opacity: isVisible ? 1 : 0,
-        transform: isVisible
-          ? 'translate3d(0, 0, 0)'
-          : `translate3d(${x}px, ${y}px, 0)`,
-        transition: `opacity ${duration}s cubic-bezier(0.25, 0.1, 0.25, 1) ${delay}s, transform ${duration}s cubic-bezier(0.25, 0.1, 0.25, 1) ${delay}s`,
+        transform: isVisible ? 'translate3d(0, 0, 0)' : hiddenTransform,
+        transition: transitionValue,
         willChange: isVisible ? 'auto' : 'opacity, transform',
       },
     },
@@ -537,8 +558,6 @@ interface MagnetProps {
 
 /**
  * Magnet: Mouse-following magnetic hover effect.
- * Tracks cursor position relative to element center and applies translate3d
- * when within `padding` pixels of the element's bounding box.
  */
 const Magnet: React.FC<MagnetProps> = ({
   children,
@@ -595,7 +614,7 @@ const Magnet: React.FC<MagnetProps> = ({
       ref={magnetRef}
       className={className}
       style={{
-        transform: `translate3d(${position.x}px, ${position.y}px, 0)`,
+        transform: 'translate3d(' + position.x + 'px, ' + position.y + 'px, 0)',
         transition: isActive ? activeTransition : inactiveTransition,
         willChange: 'transform',
       }}
@@ -613,8 +632,6 @@ interface AnimatedTextProps {
 
 /**
  * AnimatedText: Character-by-character scroll-driven opacity reveal (0.2 -> 1).
- * Groups characters by word so words wrap naturally without splitting mid-word,
- * and updates character opacities smoothly via requestAnimationFrame.
  */
 const AnimatedText: React.FC<AnimatedTextProps> = ({
   text,
@@ -637,7 +654,6 @@ const AnimatedText: React.FC<AnimatedTextProps> = ({
 
       const rect = el.getBoundingClientRect();
       const vh = window.innerHeight || 1;
-      // Mirrors scroll offset ['start 0.8', 'end 0.2']
       const startY = vh * 0.8;
       const travel = vh * 0.6 + rect.height;
       const progress = Math.min(
@@ -737,7 +753,10 @@ const ContactButton: React.FC<ContactButtonProps> = ({
     <button
       type="button"
       onClick={onClick}
-      className={`rounded-full text-white font-medium uppercase tracking-widest px-8 py-3 sm:px-10 sm:py-3.5 md:px-12 md:py-4 text-xs sm:text-sm md:text-base cursor-pointer transition-transform duration-200 hover:scale-[1.04] active:scale-[0.97] ${className}`}
+      className={
+        'rounded-full text-white font-medium uppercase tracking-widest px-8 py-3 sm:px-10 sm:py-3.5 md:px-12 md:py-4 text-xs sm:text-sm md:text-base cursor-pointer transition-transform duration-200 hover:scale-[1.04] active:scale-[0.97] ' +
+        className
+      }
       style={{
         background:
           'linear-gradient(123deg, #18011F 7%, #B600A8 37%, #7621B0 72%, #BE4C00 100%)',
@@ -768,7 +787,10 @@ const LiveProjectButton: React.FC<LiveProjectButtonProps> = ({
     <button
       type="button"
       onClick={onClick}
-      className={`rounded-full border-2 border-[#D7E2EA] text-[#D7E2EA] font-medium uppercase tracking-widest px-6 py-2.5 sm:px-10 sm:py-3.5 text-xs sm:text-base hover:bg-[#D7E2EA]/10 hover:scale-[1.03] active:scale-[0.97] transition-all duration-200 cursor-pointer inline-flex items-center gap-2 ${className}`}
+      className={
+        'rounded-full border-2 border-[#D7E2EA] text-[#D7E2EA] font-medium uppercase tracking-widest px-6 py-2.5 sm:px-10 sm:py-3.5 text-xs sm:text-base hover:bg-[#D7E2EA]/10 hover:scale-[1.03] active:scale-[0.97] transition-all duration-200 cursor-pointer inline-flex items-center gap-2 ' +
+        className
+      }
     >
       <span>Live Project</span>
       <ArrowUpRight className="w-4 h-4 sm:w-5 sm:h-5" />
@@ -948,13 +970,13 @@ const MarqueeSection: React.FC<MarqueeSectionProps> = ({
         <div
           className="flex gap-3 -ml-[1200px]"
           style={{
-            transform: `translateX(${offset - 200}px)`,
+            transform: 'translateX(' + (offset - 200) + 'px)',
             willChange: 'transform',
           }}
         >
           {tripledRow1.map((art, idx) => (
             <button
-              key={`r1-${idx}`}
+              key={'r1-' + idx}
               type="button"
               onClick={() => onSelectArtwork(art)}
               className="w-[300px] sm:w-[360px] md:w-[420px] h-[220px] sm:h-[250px] md:h-[270px] shrink-0 rounded-2xl overflow-hidden border border-white/10 bg-[#141414] cursor-pointer group relative text-left"
@@ -963,9 +985,11 @@ const MarqueeSection: React.FC<MarqueeSectionProps> = ({
                 src={getAssetUrl(art.src)}
                 alt={art.title}
                 loading="lazy"
-                className={`w-full h-full object-cover ${
-                  art.objectPosition || 'object-top'
-                } transition-transform duration-500 group-hover:scale-105`}
+                className={
+                  'w-full h-full object-cover ' +
+                  (art.objectPosition || 'object-top') +
+                  ' transition-transform duration-500 group-hover:scale-105'
+                }
               />
               <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 via-black/40 to-transparent px-4 py-3 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-between gap-2 pointer-events-none">
                 <span className="text-xs sm:text-sm font-medium text-white truncate">
@@ -981,13 +1005,13 @@ const MarqueeSection: React.FC<MarqueeSectionProps> = ({
         <div
           className="flex gap-3 -ml-[300px]"
           style={{
-            transform: `translateX(${-(offset - 200)}px)`,
+            transform: 'translateX(' + -(offset - 200) + 'px)',
             willChange: 'transform',
           }}
         >
           {tripledRow2.map((art, idx) => (
             <button
-              key={`r2-${idx}`}
+              key={'r2-' + idx}
               type="button"
               onClick={() => onSelectArtwork(art)}
               className="w-[300px] sm:w-[360px] md:w-[420px] h-[220px] sm:h-[250px] md:h-[270px] shrink-0 rounded-2xl overflow-hidden border border-white/10 bg-[#141414] cursor-pointer group relative text-left"
@@ -996,9 +1020,11 @@ const MarqueeSection: React.FC<MarqueeSectionProps> = ({
                 src={getAssetUrl(art.src)}
                 alt={art.title}
                 loading="lazy"
-                className={`w-full h-full object-cover ${
-                  art.objectPosition || 'object-top'
-                } transition-transform duration-500 group-hover:scale-105`}
+                className={
+                  'w-full h-full object-cover ' +
+                  (art.objectPosition || 'object-top') +
+                  ' transition-transform duration-500 group-hover:scale-105'
+                }
               />
               <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 via-black/40 to-transparent px-4 py-3 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-between gap-2 pointer-events-none">
                 <span className="text-xs sm:text-sm font-medium text-white truncate">
@@ -1126,9 +1152,10 @@ const ServicesSection: React.FC = () => {
         {SERVICES.map((service, index) => (
           <FadeIn key={service.number} delay={index * 0.1} y={30}>
             <div
-              className={`flex items-start sm:items-center gap-6 sm:gap-10 md:gap-14 py-8 sm:py-10 md:py-12 border-b border-[#0C0C0C]/15 ${
-                index === 0 ? 'border-t border-[#0C0C0C]/15' : ''
-              }`}
+              className={
+                'flex items-start sm:items-center gap-6 sm:gap-10 md:gap-14 py-8 sm:py-10 md:py-12 border-b border-[#0C0C0C]/15 ' +
+                (index === 0 ? 'border-t border-[#0C0C0C]/15' : '')
+              }
             >
               <span
                 className="font-black leading-none text-[#0C0C0C] shrink-0 select-none"
@@ -1178,7 +1205,7 @@ const ProjectCard: React.FC<ProjectCardProps> = ({
       <article
         ref={cardRef}
         style={{
-          top: `${index * 24}px`,
+          top: index * 24 + 'px',
           transformOrigin: 'top center',
           willChange: 'transform',
         }}
@@ -1219,9 +1246,11 @@ const ProjectCard: React.FC<ProjectCardProps> = ({
                 src={getAssetUrl(project.col1Image1.src)}
                 alt={project.col1Image1.title}
                 loading="lazy"
-                className={`w-full h-full object-cover ${
-                  project.col1Image1.objectPosition || 'object-top'
-                } transition-transform duration-500 group-hover:scale-105`}
+                className={
+                  'w-full h-full object-cover ' +
+                  (project.col1Image1.objectPosition || 'object-top') +
+                  ' transition-transform duration-500 group-hover:scale-105'
+                }
               />
             </div>
             <div
@@ -1233,9 +1262,11 @@ const ProjectCard: React.FC<ProjectCardProps> = ({
                 src={getAssetUrl(project.col1Image2.src)}
                 alt={project.col1Image2.title}
                 loading="lazy"
-                className={`w-full h-full object-cover ${
-                  project.col1Image2.objectPosition || 'object-top'
-                } transition-transform duration-500 group-hover:scale-105`}
+                className={
+                  'w-full h-full object-cover ' +
+                  (project.col1Image2.objectPosition || 'object-top') +
+                  ' transition-transform duration-500 group-hover:scale-105'
+                }
               />
             </div>
           </div>
@@ -1249,9 +1280,11 @@ const ProjectCard: React.FC<ProjectCardProps> = ({
               src={getAssetUrl(project.col2Image.src)}
               alt={project.col2Image.title}
               loading="lazy"
-              className={`w-full h-full object-cover ${
-                project.col2Image.objectPosition || 'object-top'
-              } transition-transform duration-500 group-hover:scale-105`}
+              className={
+                'w-full h-full object-cover ' +
+                (project.col2Image.objectPosition || 'object-top') +
+                ' transition-transform duration-500 group-hover:scale-105'
+              }
             />
           </div>
         </div>
@@ -1302,7 +1335,7 @@ const ProjectsSection: React.FC<ProjectsSectionProps> = ({
           Math.max(0, (progress - rangeStart) / (1 - rangeStart || 1))
         );
         const scale = 1 - local * (1 - targetScale);
-        cardEl.style.transform = `scale(${scale})`;
+        cardEl.style.transform = 'scale(' + scale + ')';
       }
     };
 
@@ -1721,20 +1754,22 @@ const ProjectPreviewModal: React.FC<ProjectPreviewModalProps> = ({
               {activeImage.title}
             </p>
             <div
-              className={`grid gap-3 ${
-                images.length === 4 ? 'grid-cols-4' : 'grid-cols-3'
-              }`}
+              className={
+                'grid gap-3 ' +
+                (images.length === 4 ? 'grid-cols-4' : 'grid-cols-3')
+              }
             >
               {images.map((img, idx) => (
                 <button
                   key={idx}
                   type="button"
                   onClick={() => setActiveImageIndex(idx)}
-                  className={`overflow-hidden rounded-2xl border-2 aspect-[4/3] bg-[#0C0C0C] cursor-pointer transition-all ${
-                    activeImageIndex === idx
+                  className={
+                    'overflow-hidden rounded-2xl border-2 aspect-[4/3] bg-[#0C0C0C] cursor-pointer transition-all ' +
+                    (activeImageIndex === idx
                       ? 'border-[#D7E2EA] opacity-100'
-                      : 'border-transparent opacity-55 hover:opacity-85'
-                  }`}
+                      : 'border-transparent opacity-55 hover:opacity-85')
+                  }
                 >
                   <PortfolioImage
                     src={getAssetUrl(img.src)}
@@ -1888,53 +1923,7 @@ export default function App() {
   return (
     <>
       {/* Global Styles & Kanit Font */}
-      <style>{`
-        @import url('https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700;800;900&display=swap');
-
-        *, *::before, *::after {
-          box-sizing: border-box;
-          margin: 0;
-          padding: 0;
-        }
-
-        html {
-          scroll-behavior: smooth;
-          background-color: #0C0C0C;
-        }
-
-        html, body, #root {
-          background-color: #0C0C0C;
-          font-family: 'Kanit', sans-serif;
-          color: #D7E2EA;
-          -webkit-font-smoothing: antialiased;
-          -moz-osx-font-smoothing: grayscale;
-        }
-
-        .hero-heading {
-          background: linear-gradient(180deg, #646973 0%, #BBCCD7 100%);
-          -webkit-background-clip: text;
-          background-clip: text;
-          -webkit-text-fill-color: transparent;
-        }
-
-        @keyframes modalFadeIn {
-          from { opacity: 0; }
-          to { opacity: 1; }
-        }
-
-        @keyframes modalPopIn {
-          from { opacity: 0; transform: scale(0.95) translateY(16px); }
-          to { opacity: 1; transform: scale(1) translateY(0); }
-        }
-
-        .modal-fade-in {
-          animation: modalFadeIn 0.2s ease-out forwards;
-        }
-
-        .modal-pop-in {
-          animation: modalPopIn 0.24s cubic-bezier(0.25, 0.1, 0.25, 1) forwards;
-        }
-      `}</style>
+      <style>{GLOBAL_STYLES}</style>
 
       {/* Main Page Wrapper */}
       <main
@@ -1980,4 +1969,3 @@ export default function App() {
     </>
   );
 }
-```
